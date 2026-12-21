@@ -66,3 +66,26 @@
 @media(max-width:1000px){.arena-fighter{top:1%;height:83%;width:56%}.arena-bull{left:-3%}.arena-bear{right:-3%}}
 @media(max-width:680px){.arena-fighter{top:0%;height:81%;width:54%}.arena-bull{left:-2%}.arena-bear{right:-2%}.arena-candles{top:6%;height:57%}}
 @media(prefers-reduced-motion:reduce){.arena-fighter,.arena-candles i,.arena-halo,.arena-impact,.arena-particles{animation:none!important;transform:none!important}.arena-impact,.arena-particles{display:none}}
+
+/* New pose-by-pose continuous fight: more visible action, plus user control. */
+.hero-motion-control{position:absolute;top:14px;right:14px;z-index:6;background:#07101dd9;color:#dcecff;border:1px solid #7498c34d;font-size:11px;letter-spacing:.02em;padding:8px 12px;border-radius:8px;backdrop-filter:blur(9px)}
+.arena-frame-sequence{position:absolute;inset:0;display:none;z-index:2;overflow:hidden;isolation:isolate;background:#06101a}
+.fight-frames-ready .arena-frame-sequence{display:block}
+.fight-frames-ready .arena-fighter{display:none}
+.arena-frame{position:absolute;inset:0;background-image:var(--fight-frames);background-size:300% 200%;background-repeat:no-repeat;opacity:0;animation:arena-pose 4.2s linear infinite;will-change:opacity,transform;transform-origin:50% 52%}
+.frame-1{background-position:0% 0%;animation-delay:-4.2s;opacity:1}.frame-2{background-position:50% 0%;animation-delay:-3.5s}.frame-3{background-position:100% 0%;animation-delay:-2.8s}.frame-4{background-position:0% 100%;animation-delay:-2.1s}.frame-5{background-position:50% 100%;animation-delay:-1.4s}.frame-6{background-position:100% 100%;animation-delay:-.7s}
+@keyframes arena-pose{0%{opacity:0;transform:scale(1.015)}3%{opacity:1;transform:scale(1.026)}15.5%{opacity:1;transform:scale(1.07)}19.5%{opacity:0;transform:scale(1.075)}100%{opacity:0;transform:scale(1.015)}}
+.fight-frames-ready .arena-frame-sequence{animation:arena-camera 4.2s ease-in-out infinite}
+@keyframes arena-camera{0%,100%{transform:scale(1)}22%{transform:scale(1.025) translateX(-.4%)}34%{transform:scale(1.045) translateX(.6%)}36%{transform:scale(1.035) translateX(-.8%)}39%{transform:scale(1.025) translateX(.4%)}46%{transform:scale(1.01)}65%{transform:scale(1.025) translateX(.4%)}72%{transform:scale(1.015) translateY(-.4%)}}
+.fight-frames-ready .arena-impact,.fight-frames-ready .arena-particles{animation-duration:4.2s}
+.fight-frames-ready .arena-floor{opacity:.45}
+.hero-art.motion-paused .hero-showdown *{animation-play-state:paused!important}
+.hero-art.motion-paused .arena-frame{opacity:0;animation:none!important;transform:none!important}
+.hero-art.motion-paused .frame-1{opacity:1}
+.hero-art.motion-paused .arena-impact,.hero-art.motion-paused .arena-particles{opacity:0}
+.hero-art.motion-paused .arena-frame-sequence{transform:none}
+@media(prefers-reduced-motion:reduce){.hero-art.motion-opt-in .arena-frame{animation:arena-pose 4.2s linear infinite!important}.hero-art.motion-opt-in .frame-1{animation-delay:-4.2s!important}.hero-art.motion-opt-in .frame-2{animation-delay:-3.5s!important}.hero-art.motion-opt-in .frame-3{animation-delay:-2.8s!important}.hero-art.motion-opt-in .frame-4{animation-delay:-2.1s!important}.hero-art.motion-opt-in .frame-5{animation-delay:-1.4s!important}.hero-art.motion-opt-in .frame-6{animation-delay:-.7s!important}.hero-art.motion-opt-in .arena-frame-sequence{animation:arena-camera 4.2s ease-in-out infinite!important}}
+.arena-frame{animation-duration:2.7s}
+.frame-1{animation-delay:-2.7s}.frame-2{animation-delay:-2.25s}.frame-3{animation-delay:-1.8s}.frame-4{animation-delay:-1.35s}.frame-5{animation-delay:-.9s}.frame-6{animation-delay:-.45s}
+.fight-frames-ready .arena-frame-sequence,.fight-frames-ready .arena-impact,.fight-frames-ready .arena-particles{animation-duration:2.7s}
+@media(prefers-reduced-motion:reduce){.hero-art.motion-opt-in .arena-frame{animation-duration:2.7s!important}.hero-art.motion-opt-in .frame-1{animation-delay:-2.7s!important}.hero-art.motion-opt-in .frame-2{animation-delay:-2.25s!important}.hero-art.motion-opt-in .frame-3{animation-delay:-1.8s!important}.hero-art.motion-opt-in .frame-4{animation-delay:-1.35s!important}.hero-art.motion-opt-in .frame-5{animation-delay:-.9s!important}.hero-art.motion-opt-in .frame-6{animation-delay:-.45s!important}.hero-art.motion-opt-in .arena-frame-sequence{animation-duration:2.7s!important}}
