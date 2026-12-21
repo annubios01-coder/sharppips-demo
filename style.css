@@ -89,3 +89,36 @@
 .frame-1{animation-delay:-2.7s}.frame-2{animation-delay:-2.25s}.frame-3{animation-delay:-1.8s}.frame-4{animation-delay:-1.35s}.frame-5{animation-delay:-.9s}.frame-6{animation-delay:-.45s}
 .fight-frames-ready .arena-frame-sequence,.fight-frames-ready .arena-impact,.fight-frames-ready .arena-particles{animation-duration:2.7s}
 @media(prefers-reduced-motion:reduce){.hero-art.motion-opt-in .arena-frame{animation-duration:2.7s!important}.hero-art.motion-opt-in .frame-1{animation-delay:-2.7s!important}.hero-art.motion-opt-in .frame-2{animation-delay:-2.25s!important}.hero-art.motion-opt-in .frame-3{animation-delay:-1.8s!important}.hero-art.motion-opt-in .frame-4{animation-delay:-1.35s!important}.hero-art.motion-opt-in .frame-5{animation-delay:-.9s!important}.hero-art.motion-opt-in .frame-6{animation-delay:-.45s!important}.hero-art.motion-opt-in .arena-frame-sequence{animation-duration:2.7s!important}}
+
+/* Full-body intro framing: the source is two 3:4 sprite cells. Preserve
+   that aspect ratio at every viewport and reserve room for the headline. */
+body:has(#intro:not([hidden])){overflow:hidden}
+#intro{height:100dvh;max-height:100dvh;--intro-fighter-width:min(43vw,54dvh);--intro-fighter-gap:min(1.5vw,28px)}
+#intro .fight-stage{inset:0;overflow:hidden}
+#intro .fighter{top:1.5dvh;width:var(--intro-fighter-width);height:auto;aspect-ratio:3/4;background-size:200% 100%;background-repeat:no-repeat;transform-origin:50% 86%;max-width:none;max-height:none}
+#intro .bull{left:calc(50% - var(--intro-fighter-width) - var(--intro-fighter-gap));right:auto;background-position:0 0}
+#intro .bear{right:calc(50% - var(--intro-fighter-width) - var(--intro-fighter-gap));left:auto;background-position:100% 0}
+#intro .fight-haze{height:21%}
+#intro .intro-text{margin-bottom:clamp(22px,4dvh,42px);padding:0 16px}
+#intro .intro-text h1{font-size:clamp(38px,min(6vw,7.5dvh),76px);line-height:1.03;margin:10px 0 7px}
+#intro .intro-text p{margin:10px 0 12px}
+#intro .intro-brand{margin-bottom:7px}
+#intro .intro-brand .logo-lockup{width:clamp(130px,13vw,187px)}
+#intro .impact-ring,#intro .impact-flash{top:42%}
+#intro .impact-flash{top:0;background:radial-gradient(ellipse at 50% 42%,#ffd9a292,transparent 34%)}
+@media(max-width:680px) and (orientation:portrait){
+  #intro{--intro-fighter-width:min(44vw,48dvh);--intro-fighter-gap:1vw}
+  #intro .fighter{top:19dvh}
+  #intro .intro-text{margin-bottom:10dvh}
+  #intro .intro-text h1{font-size:clamp(38px,11vw,56px)}
+  #intro .impact-ring{top:39%}
+}
+@media(max-height:540px) and (orientation:landscape){
+  #intro{--intro-fighter-width:min(37vw,57dvh)}
+  #intro .fighter{top:0}
+  #intro .intro-text{margin-bottom:10px}
+  #intro .intro-text h1{font-size:clamp(24px,6dvh,42px);margin:5px 0}
+  #intro .intro-brand .logo-lockup{width:110px}
+  #intro .intro-text p{font-size:11px;margin:5px 0 6px}
+  #intro .intro-text .primary{font-size:12px;padding:7px 13px}
+}
